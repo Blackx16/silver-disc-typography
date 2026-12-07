@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variable &amp; OpenType Features — Silver Disc Typography</title>
+  <link rel="stylesheet" href="Switzer_Complete/Fonts/WEB/css/switzer.css">
+  <link rel="stylesheet" href="Satoshi_Complete/Fonts/WEB/css/satoshi.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="Inverted Circular Drive Icon.png" alt="Silver Disc mark" class="brand-mark">
+        <span class="brand-name">Silver Disc</span>
+        <span class="brand-tag">Brand Typeface System</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">All Sizes &amp; Weights</a>
+        <a href="compare.html" class="nav-link">Visual Compare</a>
+        <a href="variable.html" class="nav-link active">Variable &amp; Features</a>
+        <a href="glyphs.html" class="nav-link">Glyphs</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" type="button">Dark Surface</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Variable Font Axis Playground -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Variable Font Weight Axis Playground</h1>
+          <p class="section-desc">Dial in any intermediate weight across Switzer, Satoshi, Geist Sans, Geist Mono, Geist Pixel, and Geist Serif variable fonts.</p>
+        </div>
+        <div class="nav-links">
+          <div class="control-group">
+            <label class="control-label" for="varFontSelect">Variable Font</label>
+            <select id="varFontSelect"></select>
+          </div>
+          <button id="varAnimateBtn" class="btn" type="button">Animate Weight</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex: 1 1 220px;">
+          <label class="control-label" for="varWght">Weight (wght)</label>
+          <input id="varWght" type="range" min="100" max="900" step="1" value="540" style="flex: 1;">
+          <span id="varWghtVal" class="control-value">540</span>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="varSize">Size</label>
+          <input id="varSize" type="range" min="20" max="140" step="1" value="72">
+          <span id="varSizeVal" class="control-value">72px</span>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="varTrack">Tracking</label>
+          <input id="varTrack" type="range" min="-0.06" max="0.12" step="0.005" value="-0.025">
+          <span id="varTrackVal" class="control-value">-0.025em</span>
+        </div>
+      </div>
+
+      <div class="var-stage">
+        <div id="varPreview" class="var-preview" contenteditable="true" spellcheck="false">
+          Silver Disc — Variable Optical Precision
+        </div>
+      </div>
+    </section>
+
+    <!-- OpenType Features -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Ligatures, Figures &amp; Stylistic Alternates</h2>
+          <p class="section-desc">Toggle individual OpenType feature tags to inspect how numerals, fractions, case punctuation, and alternates behave across all families.</p>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="otWeight">Preview Cut</label>
+          <select id="otWeight"></select>
+        </div>
+      </div>
+
+      <div id="otGrid" class="ot-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Silver Disc Brand Typography Showcase — Variable &amp; OpenType Features
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const varFontSelect = document.getElementById('varFontSelect');
+      const varWght = document.getElementById('varWght');
+      const varWghtVal = document.getElementById('varWghtVal');
+      const varSize = document.getElementById('varSize');
+      const varSizeVal = document.getElementById('varSizeVal');
+      const varTrack = document.getElementById('varTrack');
+      const varTrackVal = document.getElementById('varTrackVal');
+      const varPreview = document.getElementById('varPreview');
+      const varAnimateBtn = document.getElementById('varAnimateBtn');
+
+      window.ALL_VARIABLE.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.family;
+        opt.dataset.min = v.min;
+        opt.dataset.max = v.max;
+        opt.textContent = `${v.name} (${v.min}–${v.max})`;
+        varFontSelect.appendChild(opt);
+      });
+
+      let animFrame = null;
+      let animDir = 1;
+
+      function syncVarBounds() {
+        const selected = varFontSelect.options[varFontSelect.selectedIndex];
+        const min = Number(selected.dataset.min || 100);
+        const max = Number(selected.dataset.max || 900);
+        varWght.min = min;
+        varWght.max = max;
+        if (Number(varWght.value) < min) varWght.value = min;
+        if (Number(varWght.value) > max) varWght.value = max;
+      }
+
+      function updateVar() {
+        const w = Number(varWght.value);
+        const s = varSize.value + 'px';
+        const t = varTrack.value + 'em';
+        varWghtVal.textContent = w;
+        varSizeVal.textContent = s;
+        varTrackVal.textContent = t;
+
+        varPreview.style.fontFamily = `'${varFontSelect.value}', sans-serif`;
+        varPreview.style.fontVariationSettings = `'wght' ${w}`;
+        varPreview.style.fontSize = s;
+        varPreview.style.letterSpacing = t;
+      }
+
+      function stepAnim() {
+        const min = Number(varWght.min);
+        const max = Number(varWght.max);
+        let w = Number(varWght.value) + animDir * 4;
+        if (w >= max) { w = max; animDir = -1; }
+        if (w <= min) { w = min; animDir = 1; }
+        varWght.value = w;
+        updateVar();
+        animFrame = requestAnimationFrame(stepAnim);
+      }
+
+      varAnimateBtn.addEventListener('click', () => {
+        if (animFrame) {
+          cancelAnimationFrame(animFrame);
+          animFrame = null;
+          varAnimateBtn.classList.remove('active');
+          varAnimateBtn.textContent = 'Animate Weight';
+        } else {
+          varAnimateBtn.classList.add('active');
+          varAnimateBtn.textContent = 'Stop Animation';
+          animFrame = requestAnimationFrame(stepAnim);
+        }
+      });
+
+      varFontSelect.addEventListener('change', () => {
+        syncVarBounds();
+        updateVar();
+      });
+      [varWght, varSize, varTrack].forEach((el) => el.addEventListener('input', updateVar));
+      syncVarBounds();
+      updateVar();
+
+      // OpenType Features
+      const otFeatures = [
+        { tag: 'liga', name: 'Standard Ligatures', sample: 'fi fl ff ffi ffl — Silver Disc' },
+        { tag: 'dlig', name: 'Discretionary Ligatures', sample: 'ct st Th fi fl — Archive' },
+        { tag: 'tnum', name: 'Tabular Figures', sample: '0123456789 / 1111111111' },
+        { tag: 'pnum', name: 'Proportional Figures', sample: '0123456789 / 1984 2026' },
+        { tag: 'onum', name: 'Oldstyle Figures', sample: 'Series 0123456789 Edition' },
+        { tag: 'zero', name: 'Slashed Zero', sample: 'SD-0040 / 0123456789' },
+        { tag: 'frac', name: 'Fractions', sample: '1/2 3/4 5/8 7/16' },
+        { tag: 'case', name: 'Case-Sensitive Forms', sample: '[SILVER—DISC] (1998–2026)' },
+        { tag: 'ss01', name: 'Stylistic Set 01', sample: 'a g l y G Q R 1 4' },
+        { tag: 'ss02', name: 'Stylistic Set 02', sample: 'a g l y G Q R 1 4' },
+        { tag: 'ss03', name: 'Stylistic Set 03', sample: 'a g l y G Q R 1 4' },
+        { tag: 'ss04', name: 'Stylistic Set 04', sample: 'a g l y G Q R 1 4' }
+      ];
+
+      const otGrid = document.getElementById('otGrid');
+      const otWeight = document.getElementById('otWeight');
+      populateStyleSelect(otWeight, 'Switzer-Regular');
+
+      function renderOT() {
+        const fam = otWeight.value;
+        otGrid.innerHTML = '';
+        otFeatures.forEach((f) => {
+          const card = document.createElement('div');
+          card.className = 'ot-card';
+          let enabled = true;
+
+          card.innerHTML = `
+            <div class="ot-card-head">
+              <div>
+                <span class="ot-tag">${f.tag}</span>
+                <strong style="margin-left: 0.4rem; font-size: 0.9375rem;">${f.name}</strong>
+              </div>
+              <button class="btn active" type="button">ON</button>
+            </div>
+            <div class="ot-sample" contenteditable="true" spellcheck="false"></div>
+          `;
+
+          const btn = card.querySelector('button');
+          const sample = card.querySelector('.ot-sample');
+          sample.textContent = f.sample;
+
+          const sync = () => {
+            sample.style.fontFamily = `'${fam}', sans-serif`;
+            sample.style.fontFeatureSettings = `"${f.tag}" ${enabled ? 1 : 0}`;
+            btn.textContent = enabled ? 'ON' : 'OFF';
+            btn.classList.toggle('active', enabled);
+          };
+          sync();
+
+          btn.addEventListener('click', () => {
+            enabled = !enabled;
+            sync();
+          });
+
+          otGrid.appendChild(card);
+        });
+      }
+
+      otWeight.addEventListener('change', renderOT);
+      renderOT();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silver Disc — Brand Typography &amp; Type Specimen</title>
+  <link rel="stylesheet" href="Switzer_Complete/Fonts/WEB/css/switzer.css">
+  <link rel="stylesheet" href="Satoshi_Complete/Fonts/WEB/css/satoshi.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="Inverted Circular Drive Icon.png" alt="Silver Disc mark" class="brand-mark">
+        <span class="brand-name">Silver Disc</span>
+        <span class="brand-tag">Brand Typeface System</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link active">All Sizes &amp; Weights</a>
+        <a href="compare.html" class="nav-link">Visual Compare</a>
+        <a href="variable.html" class="nav-link">Variable &amp; Features</a>
+        <a href="glyphs.html" class="nav-link">Glyphs</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" type="button">Dark Surface</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Specimen -->
+    <section class="hero">
+      <div class="hero-meta">
+        <div class="hero-pills">
+          <span class="pill">Switzer (18 + 2 Var)</span>
+          <span class="pill">Satoshi (10 + 2 Var)</span>
+          <span class="pill">Geist Sans · Mono · Pixel · Serif (45 + 6 Var)</span>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="heroWeight">Hero Style</label>
+          <select id="heroWeight"></select>
+        </div>
+      </div>
+      <textarea id="heroInput" class="hero-display" rows="2" spellcheck="false">Silver Disc.
+Pure Form &amp; Precision.</textarea>
+      <div class="hero-hint">Click the headline above to type your own copy.</div>
+    </section>
+
+    <!-- All Sizes Waterfall -->
+    <section class="section" id="sizes">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">All Sizes Waterfall (10px – 128px)</h2>
+          <p class="section-desc">Inspect legibility, rhythm, and optical presence across every display and body size for Switzer, Satoshi, and Geist.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex: 1 1 260px;">
+          <label class="control-label" for="waterfallText">Sample</label>
+          <input id="waterfallText" class="text-input" style="width: 100%;" type="text" value="Silver Disc — Precision engineered sound &amp; optical media.">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="waterfallStyle">Font &amp; Weight</label>
+          <select id="waterfallStyle"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="waterfallTracking">Tracking</label>
+          <input id="waterfallTracking" type="range" min="-0.06" max="0.14" step="0.005" value="-0.015">
+          <span id="waterfallTrackingVal" class="control-value">-0.015em</span>
+        </div>
+      </div>
+
+      <div id="waterfallList" class="waterfall-list"></div>
+    </section>
+
+    <!-- Complete Family Matrix -->
+    <section class="section" id="weights">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">All 73 Static Cuts Across All Families</h2>
+          <p class="section-desc">Filter by font family or upright/italic to inspect every weight available for the Silver Disc brand.</p>
+        </div>
+        <div class="nav-links" id="styleFilter">
+          <button class="btn active" data-filter="all" type="button">All</button>
+          <button class="btn" data-filter="upright" type="button">Upright</button>
+          <button class="btn" data-filter="italic" type="button">Italic</button>
+        </div>
+      </div>
+
+      <div class="controls-bar" id="familyTabs" style="gap: 0.5rem;">
+        <button class="btn active" data-family="all" type="button">All Families (73)</button>
+        <button class="btn" data-family="switzer" type="button">Switzer (18)</button>
+        <button class="btn" data-family="satoshi" type="button">Satoshi (10)</button>
+        <button class="btn" data-family="geist" type="button">Geist Sans (18)</button>
+        <button class="btn" data-family="geist-mono" type="button">Geist Mono (18)</button>
+        <button class="btn" data-family="geist-pixel" type="button">Geist Pixel (5)</button>
+        <button class="btn" data-family="geist-serif" type="button">Geist Serif (4)</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex: 1 1 280px;">
+          <label class="control-label" for="matrixText">Specimen Text</label>
+          <input id="matrixText" class="text-input" style="width: 100%;" type="text" value="Silver Disc Archive 01">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="matrixSize">Size</label>
+          <input id="matrixSize" type="range" min="18" max="72" step="1" value="36">
+          <span id="matrixSizeVal" class="control-value">36px</span>
+        </div>
+      </div>
+
+      <div id="familyGrid" class="family-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Silver Disc Brand Typography Showcase — Switzer, Satoshi &amp; Geist
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hero
+      const heroInput = document.getElementById('heroInput');
+      const heroWeight = document.getElementById('heroWeight');
+      populateStyleSelect(heroWeight, 'Switzer-Bold');
+      const autoResizeHero = () => {
+        heroInput.style.height = 'auto';
+        heroInput.style.height = heroInput.scrollHeight + 'px';
+      };
+      heroWeight.addEventListener('change', () => {
+        heroInput.style.fontFamily = `'${heroWeight.value}', sans-serif`;
+      });
+      heroInput.addEventListener('input', autoResizeHero);
+      autoResizeHero();
+
+      // Waterfall
+      const waterfallText = document.getElementById('waterfallText');
+      const waterfallStyle = document.getElementById('waterfallStyle');
+      const waterfallTracking = document.getElementById('waterfallTracking');
+      const waterfallTrackingVal = document.getElementById('waterfallTrackingVal');
+      const waterfallList = document.getElementById('waterfallList');
+
+      populateStyleSelect(waterfallStyle, 'Switzer-Regular');
+
+      function renderWaterfall() {
+        const text = waterfallText.value || 'Silver Disc';
+        const family = waterfallStyle.value;
+        const tracking = waterfallTracking.value + 'em';
+        waterfallTrackingVal.textContent = tracking;
+
+        waterfallList.innerHTML = '';
+        window.SWITZER_SIZES.forEach((px) => {
+          const row = document.createElement('div');
+          row.className = 'waterfall-row';
+
+          const label = document.createElement('div');
+          label.className = 'waterfall-size';
+          label.textContent = `${px}px`;
+
+          const sample = document.createElement('div');
+          sample.className = 'waterfall-sample';
+          sample.contentEditable = 'true';
+          sample.spellcheck = false;
+          sample.textContent = text;
+          sample.style.fontFamily = `'${family}', sans-serif`;
+          sample.style.fontSize = `${px}px`;
+          sample.style.letterSpacing = tracking;
+          sample.style.lineHeight = px >= 48 ? '1.04' : px >= 24 ? '1.2' : '1.45';
+
+          row.appendChild(label);
+          row.appendChild(sample);
+          waterfallList.appendChild(row);
+        });
+      }
+
+      waterfallText.addEventListener('input', renderWaterfall);
+      waterfallStyle.addEventListener('change', renderWaterfall);
+      waterfallTracking.addEventListener('input', renderWaterfall);
+      renderWaterfall();
+
+      // Family Matrix
+      const familyGrid = document.getElementById('familyGrid');
+      const matrixText = document.getElementById('matrixText');
+      const matrixSize = document.getElementById('matrixSize');
+      const matrixSizeVal = document.getElementById('matrixSizeVal');
+      const filterButtons = document.querySelectorAll('#styleFilter button');
+      const familyButtons = document.querySelectorAll('#familyTabs button');
+      let currentFilter = 'all';
+      let currentFamily = 'all';
+
+      function renderMatrix() {
+        const text = matrixText.value || 'Silver Disc';
+        const size = matrixSize.value + 'px';
+        matrixSizeVal.textContent = size;
+
+        familyGrid.innerHTML = '';
+        window.ALL_STYLES.filter((s) => {
+          if (currentFamily !== 'all' && s.groupId !== currentFamily) return false;
+          if (currentFilter === 'upright') return !s.italic;
+          if (currentFilter === 'italic') return s.italic;
+          return true;
+        }).forEach((s) => {
+          const card = document.createElement('article');
+          card.className = 'style-card';
+
+          card.innerHTML = `
+            <div class="style-card-head">
+              <span class="style-name">${s.name}</span>
+              <span class="style-meta">${s.groupName} · ${s.weight} · ${s.italic ? 'Italic' : 'Upright'}</span>
+            </div>
+            <div class="style-specimen" contenteditable="true" spellcheck="false"
+                 style="font-family: '${s.family}', sans-serif; font-size: ${size};"></div>
+            <div class="style-alphabet" style="font-family: '${s.family}', sans-serif;">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !?&amp;@%
+            </div>
+          `;
+          card.querySelector('.style-specimen').textContent = text;
+          familyGrid.appendChild(card);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderMatrix();
+        });
+      });
+
+      familyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          familyButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFamily = btn.dataset.family;
+          renderMatrix();
+        });
+      });
+
+      matrixText.addEventListener('input', renderMatrix);
+      matrixSize.addEventListener('input', renderMatrix);
+      renderMatrix();
+    });
+  </script>
+</body>
+</html>

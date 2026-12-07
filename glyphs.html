@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glyphs &amp; Character Set — Silver Disc Typography</title>
+  <link rel="stylesheet" href="Switzer_Complete/Fonts/WEB/css/switzer.css">
+  <link rel="stylesheet" href="Satoshi_Complete/Fonts/WEB/css/satoshi.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="Inverted Circular Drive Icon.png" alt="Silver Disc mark" class="brand-mark">
+        <span class="brand-name">Silver Disc</span>
+        <span class="brand-tag">Brand Typeface System</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">All Sizes &amp; Weights</a>
+        <a href="compare.html" class="nav-link">Visual Compare</a>
+        <a href="variable.html" class="nav-link">Variable &amp; Features</a>
+        <a href="glyphs.html" class="nav-link active">Glyphs</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" type="button">Dark Surface</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Glyphs &amp; Character Set</h1>
+          <p class="section-desc">Click any character to inspect its geometry, proportions, and terminal details at large scale across Switzer, Satoshi, and Geist.</p>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="glyphWeight">Style</label>
+          <select id="glyphWeight"></select>
+        </div>
+      </div>
+
+      <div class="controls-bar" id="glyphTabs">
+        <button class="btn active" data-cat="all" type="button">All</button>
+        <button class="btn" data-cat="upper" type="button">Uppercase</button>
+        <button class="btn" data-cat="lower" type="button">Lowercase</button>
+        <button class="btn" data-cat="num" type="button">Numerals</button>
+        <button class="btn" data-cat="punct" type="button">Punctuation &amp; Symbols</button>
+        <button class="btn" data-cat="latin" type="button">Extended Latin</button>
+      </div>
+
+      <div class="glyph-layout">
+        <div id="glyphGrid" class="glyph-grid"></div>
+
+        <aside class="glyph-inspector">
+          <div class="glyph-stage">
+            <div class="glyph-guide" style="top: 22%;"></div>
+            <div class="glyph-guide" style="top: 40%;"></div>
+            <div class="glyph-guide" style="top: 76%;"></div>
+            <div id="glyphBig" class="glyph-big">S</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
+            <strong id="glyphTitle" style="font-size: 1.125rem;">Character: S</strong>
+            <span id="glyphCode" style="font-family: monospace; font-size: 0.875rem; color: var(--text-muted);">U+0053</span>
+          </div>
+          <div id="glyphStyleName" style="font-size: 0.8125rem; color: var(--text-muted);">Switzer Regular</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Silver Disc Brand Typography Showcase — Character Set &amp; Glyphs
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sets = {
+        upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+        lower: 'abcdefghijklmnopqrstuvwxyz'.split(''),
+        num: '0123456789'.split(''),
+        punct: '.,:;!?—–-_/\\|()[]{}@#$%&*+=<>~^"\'°•·…§¶†‡©®™€£¥¢'.split(''),
+        latin: 'ÁÀÂÄÃÅÆÇÉÈÊËÍÌÎÏÐÑÓÒÔÖÕØŒÚÙÛÜÝŸÞßáàâäãåæçéèêëíìîïðñóòôöõøœúùûüýÿþ'.split('')
+      };
+
+      const glyphWeight = document.getElementById('glyphWeight');
+      const glyphGrid = document.getElementById('glyphGrid');
+      const glyphBig = document.getElementById('glyphBig');
+      const glyphTitle = document.getElementById('glyphTitle');
+      const glyphCode = document.getElementById('glyphCode');
+      const glyphStyleName = document.getElementById('glyphStyleName');
+      const tabs = document.querySelectorAll('#glyphTabs button');
+
+      populateStyleSelect(glyphWeight, 'Switzer-Regular');
+
+      let currentCat = 'all';
+      let selectedChar = 'S';
+
+      function toUnicode(ch) {
+        return 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function updateInspector() {
+        const fam = glyphWeight.value;
+        const styleObj = window.ALL_STYLES.find((s) => s.family === fam);
+        glyphBig.textContent = selectedChar;
+        glyphBig.style.fontFamily = `'${fam}', sans-serif`;
+        glyphTitle.textContent = `Character: ${selectedChar}`;
+        glyphCode.textContent = toUnicode(selectedChar);
+        glyphStyleName.textContent = styleObj ? styleObj.name : fam;
+      }
+
+      function renderGlyphs() {
+        const fam = glyphWeight.value;
+        const chars = currentCat === 'all'
+          ? [...sets.upper, ...sets.lower, ...sets.num, ...sets.punct, ...sets.latin]
+          : sets[currentCat];
+
+        glyphGrid.innerHTML = '';
+        chars.forEach((ch) => {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'glyph-cell' + (ch === selectedChar ? ' active' : '');
+          cell.innerHTML = `
+            <span class="glyph-char" style="font-family: '${fam}', sans-serif;"></span>
+            <span class="glyph-code">${toUnicode(ch)}</span>
+          `;
+          cell.querySelector('.glyph-char').textContent = ch;
+          cell.addEventListener('click', () => {
+            selectedChar = ch;
+            document.querySelectorAll('.glyph-cell').forEach((c) => c.classList.remove('active'));
+            cell.classList.add('active');
+            updateInspector();
+          });
+          glyphGrid.appendChild(cell);
+        });
+        updateInspector();
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.cat;
+          renderGlyphs();
+        });
+      });
+
+      glyphWeight.addEventListener('change', renderGlyphs);
+      renderGlyphs();
+    });
+  </script>
+</body>
+</html>

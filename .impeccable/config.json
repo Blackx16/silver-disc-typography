@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-07T21:36:25.320Z",
+        "reason": "user confirmed: user explicitly added geist-font-v1.9.2.zip to showcase and compare Geist alongside Switzer and Satoshi"
+      }
+    ]
+  }
+}

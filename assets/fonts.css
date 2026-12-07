@@ -1,0 +1,62 @@
+/* Geist Sans Static */
+@font-face { font-family: 'Geist-Thin'; src: url('../geist-font/Geist/webfonts/Geist-Thin.woff2') format('woff2'); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-ThinItalic'; src: url('../geist-font/Geist/webfonts/Geist-ThinItalic.woff2') format('woff2'); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-ExtraLight'; src: url('../geist-font/Geist/webfonts/Geist-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-ExtraLightItalic'; src: url('../geist-font/Geist/webfonts/Geist-ExtraLightItalic.woff2') format('woff2'); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-Light'; src: url('../geist-font/Geist/webfonts/Geist-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-LightItalic'; src: url('../geist-font/Geist/webfonts/Geist-LightItalic.woff2') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-Regular'; src: url('../geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-Italic'; src: url('../geist-font/Geist/webfonts/Geist-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-Medium'; src: url('../geist-font/Geist/webfonts/Geist-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-MediumItalic'; src: url('../geist-font/Geist/webfonts/Geist-MediumItalic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-SemiBold'; src: url('../geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-SemiBoldItalic'; src: url('../geist-font/Geist/webfonts/Geist-SemiBoldItalic.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-Bold'; src: url('../geist-font/Geist/webfonts/Geist-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-BoldItalic'; src: url('../geist-font/Geist/webfonts/Geist-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-ExtraBold'; src: url('../geist-font/Geist/webfonts/Geist-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-ExtraBoldItalic'; src: url('../geist-font/Geist/webfonts/Geist-ExtraBoldItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Geist-Black'; src: url('../geist-font/Geist/webfonts/Geist-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-BlackItalic'; src: url('../geist-font/Geist/webfonts/Geist-BlackItalic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: swap; }
+
+/* Geist Sans Variable */
+@font-face { font-family: 'Geist-Variable'; src: url('../geist-font/Geist/webfonts/Geist[wght].woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist-VariableItalic'; src: url('../geist-font/Geist/webfonts/Geist-Italic[wght].woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* Geist Mono Static */
+@font-face { font-family: 'GeistMono-Thin'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Thin.woff2') format('woff2'); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-ThinItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-ThinItalic.woff2') format('woff2'); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-ExtraLight'; src: url('../geist-font/GeistMono/webfonts/GeistMono-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-ExtraLightItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-ExtraLightItalic.woff2') format('woff2'); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-Light'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-LightItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-LightItalic.woff2') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-Regular'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-Italic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-Medium'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-MediumItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-MediumItalic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-SemiBold'; src: url('../geist-font/GeistMono/webfonts/GeistMono-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-SemiBoldItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-SemiBoldItalic.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-Bold'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-BoldItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-ExtraBold'; src: url('../geist-font/GeistMono/webfonts/GeistMono-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-ExtraBoldItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-ExtraBoldItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'GeistMono-Black'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-BlackItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-BlackItalic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: swap; }
+
+/* Geist Mono Variable */
+@font-face { font-family: 'GeistMono-Variable'; src: url('../geist-font/GeistMono/webfonts/GeistMono[wght].woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistMono-VariableItalic'; src: url('../geist-font/GeistMono/webfonts/GeistMono-Italic[wght].woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* Geist Pixel */
+@font-face { font-family: 'GeistPixel-Square'; src: url('../geist-font/GeistPixel/webfonts/GeistPixel-Square.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistPixel-Grid'; src: url('../geist-font/GeistPixel/webfonts/GeistPixel-Grid.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistPixel-Circle'; src: url('../geist-font/GeistPixel/webfonts/GeistPixel-Circle.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistPixel-Triangle'; src: url('../geist-font/GeistPixel/webfonts/GeistPixel-Triangle.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistPixel-Line'; src: url('../geist-font/GeistPixel/webfonts/GeistPixel-Line.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistPixel-Variable'; src: url('../geist-font/GeistPixel/webfonts/GeistPixelVF.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* Geist Serif */
+@font-face { font-family: 'GeistSerif-Regular'; src: url('../geist-font/GeistSerif/webfonts/GeistSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistSerif-Square'; src: url('../geist-font/GeistSerif/webfonts/GeistSerif-Square.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistSerif-Triangle'; src: url('../geist-font/GeistSerif/webfonts/GeistSerif-Triangle.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistSerif-Heart'; src: url('../geist-font/GeistSerif/webfonts/GeistSerif-Heart.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GeistSerif-Variable'; src: url('../geist-font/GeistSerif/webfonts/GeistSerifVF.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }

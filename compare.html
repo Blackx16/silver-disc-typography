@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Compare — Silver Disc Typography</title>
+  <link rel="stylesheet" href="Switzer_Complete/Fonts/WEB/css/switzer.css">
+  <link rel="stylesheet" href="Satoshi_Complete/Fonts/WEB/css/satoshi.css">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="Inverted Circular Drive Icon.png" alt="Silver Disc mark" class="brand-mark">
+        <span class="brand-name">Silver Disc</span>
+        <span class="brand-tag">Brand Typeface System</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">All Sizes &amp; Weights</a>
+        <a href="compare.html" class="nav-link active">Visual Compare</a>
+        <a href="variable.html" class="nav-link">Variable &amp; Features</a>
+        <a href="glyphs.html" class="nav-link">Glyphs</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" type="button">Dark Surface</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Side-by-Side Split Comparator -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Side-by-Side Family &amp; Weight Compare</h1>
+          <p class="section-desc">Compare Switzer, Satoshi, and Geist purely by look — stroke weight, rhythm, contrast on light vs dark surfaces, and tracking.</p>
+        </div>
+        <div class="nav-links" id="colButtons">
+          <button class="btn" data-cols="2" type="button">2 Columns</button>
+          <button class="btn active" data-cols="3" type="button">3 Columns</button>
+          <button class="btn" data-cols="4" type="button">4 Columns</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex: 1 1 300px;">
+          <label class="control-label" for="sharedCopy">Shared Copy</label>
+          <input id="sharedCopy" class="text-input" style="width: 100%;" type="text" value="Silver Disc — Designed for clarity, precision, and timeless optical balance.">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="syncMetrics">
+            <input id="syncMetrics" type="checkbox" checked> Sync Size &amp; Spacing
+          </label>
+        </div>
+        <button id="resetCompare" class="btn" type="button">Reset Defaults</button>
+      </div>
+
+      <div id="compareGrid" class="compare-grid cols-3"></div>
+    </section>
+
+    <!-- Ghost Overlay Comparator -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Ghost Overlay Comparison</h2>
+          <p class="section-desc">Stack any two fonts or weights directly on top of each other to compare letter width, stroke weight, x-height, and italic angle.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group" style="flex: 1 1 220px;">
+          <label class="control-label" for="overlayCopy">Text</label>
+          <input id="overlayCopy" class="text-input" style="width: 100%;" type="text" value="Silver Disc">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="overlayA">Base (Dark)</label>
+          <select id="overlayA"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="overlayB">Ghost (Blue)</label>
+          <select id="overlayB"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="overlaySize">Size</label>
+          <input id="overlaySize" type="range" min="32" max="150" value="96">
+          <span id="overlaySizeVal" class="control-value">96px</span>
+        </div>
+      </div>
+
+      <div class="overlay-stage">
+        <div id="overlayLayerA" class="overlay-layer layer-a">Silver Disc</div>
+        <div id="overlayLayerB" class="overlay-layer layer-b">Silver Disc</div>
+      </div>
+    </section>
+
+    <!-- Brand Hierarchy Pairing Tester -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Heading &amp; Body Pairing Tester</h2>
+          <p class="section-desc">Mix and match Switzer, Satoshi, and Geist across real Silver Disc brand applications.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label class="control-label" for="pairHeading">Heading</label>
+          <select id="pairHeading"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="pairSub">Subheading / Specs</label>
+          <select id="pairSub"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="pairBody">Body</label>
+          <select id="pairBody"></select>
+        </div>
+      </div>
+
+      <div class="pairing-grid">
+        <article class="pairing-card">
+          <div class="pairing-label">Editorial Statement</div>
+          <h3 class="pair-h" contenteditable="true" spellcheck="false" style="font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0;">
+            Acoustic Precision in Every Micron.
+          </h3>
+          <p class="pair-s" contenteditable="true" spellcheck="false" style="font-size: 1.125rem; margin: 0; color: var(--text-muted);">
+            Series IV Optical Reference Edition
+          </p>
+          <p class="pair-b" contenteditable="true" spellcheck="false" style="font-size: 0.9375rem; line-height: 1.6; margin: 0;">
+            Silver Disc crafts archival-grade storage and high-fidelity audio hardware. Every surface, tolerance, and typographic detail is engineered to endure without visual noise.
+          </p>
+        </article>
+
+        <article class="pairing-card">
+          <div class="pairing-label">Hardware Spec &amp; Packaging</div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="pair-h" style="font-size: 2rem; letter-spacing: -0.025em;">SD—04</span>
+            <span class="pair-s" style="font-size: 0.875rem; color: var(--text-muted);">MASTER EDITION</span>
+          </div>
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div>
+              <div class="pair-s" style="font-size: 0.75rem; color: var(--text-muted);">DIAMETER</div>
+              <div class="pair-b" style="font-size: 1rem;">120.0 mm</div>
+            </div>
+            <div>
+              <div class="pair-s" style="font-size: 0.75rem; color: var(--text-muted);">FINISH</div>
+              <div class="pair-b" style="font-size: 1rem;">Anodized Silver</div>
+            </div>
+            <div>
+              <div class="pair-s" style="font-size: 0.75rem; color: var(--text-muted);">REFLECTIVITY</div>
+              <div class="pair-b" style="font-size: 1rem;">99.4% Optical</div>
+            </div>
+            <div>
+              <div class="pair-s" style="font-size: 0.75rem; color: var(--text-muted);">ARCHIVE LIFE</div>
+              <div class="pair-b" style="font-size: 1rem;">100+ Years</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Silver Disc Brand Typography Showcase — Visual Comparison
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const compareGrid = document.getElementById('compareGrid');
+      const sharedCopy = document.getElementById('sharedCopy');
+      const syncMetrics = document.getElementById('syncMetrics');
+      const colButtons = document.querySelectorAll('#colButtons button');
+      const resetBtn = document.getElementById('resetCompare');
+
+      const defaultPanes = [
+        { family: 'Switzer-Regular', size: 28, lh: 1.25, ls: -0.01, surface: 'auto' },
+        { family: 'Satoshi-Regular', size: 28, lh: 1.25, ls: -0.01, surface: 'auto' },
+        { family: 'Geist-Regular', size: 28, lh: 1.25, ls: -0.01, surface: 'auto' },
+        { family: 'GeistMono-Regular', size: 28, lh: 1.25, ls: -0.01, surface: 'auto' }
+      ];
+      let panesState = JSON.parse(JSON.stringify(defaultPanes));
+      let colCount = 3;
+
+      function renderCompare() {
+        compareGrid.className = 'compare-grid' + (colCount === 3 ? ' cols-3' : colCount === 4 ? ' cols-4' : '');
+        compareGrid.innerHTML = '';
+
+        for (let i = 0; i < colCount; i++) {
+          const st = panesState[i];
+          const pane = document.createElement('div');
+          pane.className = 'compare-pane' + (st.surface === 'dark' ? ' surface-dark' : st.surface === 'light' ? ' surface-light' : '');
+
+          pane.innerHTML = `
+            <div class="compare-pane-controls">
+              <div class="compare-pane-top">
+                <select class="pane-family"></select>
+                <select class="pane-surface" aria-label="Surface">
+                  <option value="auto">Theme Surface</option>
+                  <option value="light">Light (#FFF)</option>
+                  <option value="dark">Dark (#161616)</option>
+                </select>
+              </div>
+              <div class="compare-pane-sliders">
+                <div class="mini-control">
+                  <label>Size <span class="val-size">${st.size}px</span></label>
+                  <input class="in-size" type="range" min="12" max="96" value="${st.size}">
+                </div>
+                <div class="mini-control">
+                  <label>Leading <span class="val-lh">${st.lh}</span></label>
+                  <input class="in-lh" type="range" min="0.85" max="2.0" step="0.05" value="${st.lh}">
+                </div>
+                <div class="mini-control">
+                  <label>Tracking <span class="val-ls">${st.ls}em</span></label>
+                  <input class="in-ls" type="range" min="-0.06" max="0.18" step="0.005" value="${st.ls}">
+                </div>
+              </div>
+            </div>
+            <div class="compare-output" contenteditable="true" spellcheck="false"></div>
+          `;
+
+          const famSelect = pane.querySelector('.pane-family');
+          populateStyleSelect(famSelect, st.family, true);
+
+          const surfSelect = pane.querySelector('.pane-surface');
+          surfSelect.value = st.surface;
+
+          const out = pane.querySelector('.compare-output');
+          out.textContent = sharedCopy.value;
+          const applyStyles = () => {
+            out.style.fontFamily = `'${st.family}', sans-serif`;
+            out.style.fontSize = `${st.size}px`;
+            out.style.lineHeight = st.lh;
+            out.style.letterSpacing = `${st.ls}em`;
+          };
+          applyStyles();
+
+          famSelect.addEventListener('change', (e) => {
+            st.family = e.target.value;
+            applyStyles();
+          });
+
+          surfSelect.addEventListener('change', (e) => {
+            st.surface = e.target.value;
+            renderCompare();
+          });
+
+          const inSize = pane.querySelector('.in-size');
+          const inLh = pane.querySelector('.in-lh');
+          const inLs = pane.querySelector('.in-ls');
+
+          inSize.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            if (syncMetrics.checked) {
+              panesState.forEach((p) => (p.size = val));
+              renderCompare();
+            } else {
+              st.size = val;
+              pane.querySelector('.val-size').textContent = `${val}px`;
+              applyStyles();
+            }
+          });
+
+          inLh.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            if (syncMetrics.checked) {
+              panesState.forEach((p) => (p.lh = val));
+              renderCompare();
+            } else {
+              st.lh = val;
+              pane.querySelector('.val-lh').textContent = val;
+              applyStyles();
+            }
+          });
+
+          inLs.addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            if (syncMetrics.checked) {
+              panesState.forEach((p) => (p.ls = val));
+              renderCompare();
+            } else {
+              st.ls = val;
+              pane.querySelector('.val-ls').textContent = `${val}em`;
+              applyStyles();
+            }
+          });
+
+          compareGrid.appendChild(pane);
+        }
+      }
+
+      sharedCopy.addEventListener('input', () => {
+        document.querySelectorAll('.compare-output').forEach((el) => {
+          el.textContent = sharedCopy.value;
+        });
+      });
+
+      colButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          colButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          colCount = Number(btn.dataset.cols);
+          renderCompare();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        panesState = JSON.parse(JSON.stringify(defaultPanes));
+        renderCompare();
+      });
+
+      renderCompare();
+
+      // Ghost Overlay
+      const overlayCopy = document.getElementById('overlayCopy');
+      const overlayA = document.getElementById('overlayA');
+      const overlayB = document.getElementById('overlayB');
+      const overlaySize = document.getElementById('overlaySize');
+      const overlaySizeVal = document.getElementById('overlaySizeVal');
+      const layerA = document.getElementById('overlayLayerA');
+      const layerB = document.getElementById('overlayLayerB');
+
+      populateStyleSelect(overlayA, 'Switzer-Bold');
+      populateStyleSelect(overlayB, 'Satoshi-Bold');
+
+      function updateOverlay() {
+        const txt = overlayCopy.value || 'Silver Disc';
+        const px = overlaySize.value + 'px';
+        overlaySizeVal.textContent = px;
+        layerA.textContent = txt;
+        layerB.textContent = txt;
+        layerA.style.fontFamily = `'${overlayA.value}', sans-serif`;
+        layerB.style.fontFamily = `'${overlayB.value}', sans-serif`;
+        layerA.style.fontSize = px;
+        layerB.style.fontSize = px;
+      }
+
+      [overlayCopy, overlayA, overlayB, overlaySize].forEach((el) => {
+        el.addEventListener('input', updateOverlay);
+        el.addEventListener('change', updateOverlay);
+      });
+      updateOverlay();
+
+      // Pairing Tester
+      const pairHeading = document.getElementById('pairHeading');
+      const pairSub = document.getElementById('pairSub');
+      const pairBody = document.getElementById('pairBody');
+      populateStyleSelect(pairHeading, 'Satoshi-Black');
+      populateStyleSelect(pairSub, 'GeistMono-Medium');
+      populateStyleSelect(pairBody, 'Switzer-Regular');
+
+      function updatePairing() {
+        document.querySelectorAll('.pair-h').forEach((el) => (el.style.fontFamily = `'${pairHeading.value}', sans-serif`));
+        document.querySelectorAll('.pair-s').forEach((el) => (el.style.fontFamily = `'${pairSub.value}', sans-serif`));
+        document.querySelectorAll('.pair-b').forEach((el) => (el.style.fontFamily = `'${pairBody.value}', sans-serif`));
+      }
+
+      [pairHeading, pairSub, pairBody].forEach((el) => el.addEventListener('change', updatePairing));
+      updatePairing();
+    });
+  </script>
+</body>
+</html>
